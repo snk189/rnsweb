@@ -20,7 +20,7 @@
 }
 
 :root {
-  --navy: #08142c;
+  --navy: #0b172f;
   --pink: #df76a0;
   --white: #fff;
   --peel-duration: 300ms;
@@ -41,7 +41,7 @@ p {
 }
 
 .composition {
-  --picture-size: min(clamp(10rem, 19.3vw, 20.5rem), 38svh);
+  --picture-size: min(clamp(9.6rem, 18.5vw, 19.7rem), 36.5svh);
   --side-gap: clamp(0.3rem, 0.64vw, 0.62rem);
   --title-overlap: clamp(0.2rem, 0.42vw, 0.4rem);
   --settle-duration: 1150ms;
@@ -204,7 +204,7 @@ p {
 
 @media (max-width: 620px) {
   .composition {
-    --picture-size: min(49vw, 18rem, 36svh);
+    --picture-size: min(47vw, 17.25rem, 34.5svh);
   }
 
   .display-copy {
