@@ -12,7 +12,7 @@
   />
   <style>
     :root {
-      --bg-blue: #10244a;
+      --bg-blue: #08142c;
       --text-primary: #f4f7ff;
       --text-muted: rgba(238, 244, 255, 0.78);
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -102,8 +102,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: clamp(230px, 26vw, 370px);
-      aspect-ratio: 3 / 4;
+      width: clamp(300px, 38vw, 480px);
+      height: clamp(380px, 64vh, 620px);
+      transition:
+        width 1.15s var(--ease-editorial),
+        height 1.15s var(--ease-editorial);
+    }
+
+    .stage.is-revealed .hero-composition {
+      width: clamp(190px, 21vw, 270px);
+      height: clamp(190px, 21vw, 270px);
     }
 
     /* Central Image Frame */
@@ -204,7 +212,13 @@
       }
 
       .hero-composition {
-        width: clamp(210px, 58vw, 300px);
+        width: clamp(240px, 68vw, 340px);
+        height: clamp(320px, 56vh, 450px);
+      }
+
+      .stage.is-revealed .hero-composition {
+        width: clamp(180px, 50vw, 240px);
+        height: clamp(180px, 50vw, 240px);
       }
 
       .title-line {
@@ -259,9 +273,9 @@
       <h1 class="title-line title-top">DISTINCT</h1>
 
       <div class="image-frame" aria-live="polite">
-        <img class="slide is-active" src="assets/girl.jpg" alt="Girl portrait" />
-        <img class="slide" src="assets/astronaut.png" alt="Astronaut upper body in space" />
-        <img class="slide" src="assets/christmas-ball-real.jpg" alt="Glass Christmas ball ornament" />
+        <img class="slide is-active" src="assets/girl-maria.jpg" alt="Girl in pink dress" />
+        <img class="slide" src="assets/astronaut.png" alt="Astronaut in space" />
+        <img class="slide" src="assets/christmas-ball.jpg" alt="Christmas tree ornament balls" />
         <img class="slide" src="assets/green-flag.png" alt="Green flag against blue sky" />
         <img class="slide" src="assets/blue-face.jpg" alt="Dark blue face" />
       </div>
