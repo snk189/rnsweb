@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distinct — Beyond the Deep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-blue: #10244a;
+      --text-primary: #f4f7ff;
+      --text-muted: rgba(238, 244, 255, 0.78);
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-blue);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header Bar: centered nav + right-aligned time/city on the exact same line */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 24px 36px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.9s var(--ease-editorial),
+        transform 0.9s var(--ease-editorial);
+    }
+
+    body.is-revealed .topbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .topbar-nav {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      white-space: nowrap;
+    }
+
+    .topbar-meta {
+      grid-column: 3;
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar-meta .city {
+      text-transform: capitalize;
+    }
+
+    /* Main Stage */
+    .stage {
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-composition {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(230px, 26vw, 370px);
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Central Image Frame */
+    .image-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      opacity: 0;
+      transform: translateY(36px) scale(1.12);
+      transition:
+        opacity 0.95s var(--ease-editorial),
+        transform 1.15s var(--ease-editorial);
+      z-index: 10;
+    }
+
+    .stage.is-entered .image-frame {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition:
+        opacity 0.95s var(--ease-editorial),
+        transform 1.35s var(--ease-editorial);
+      will-change: opacity, transform;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    /* Overlapping Display Typography — starts at centre, rearranges to top/bottom */
+    .title-line {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 25;
+      margin: 0;
+      white-space: nowrap;
+      font-family: "Syne", "Inter", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.8vw, 5.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 6px 28px rgba(8, 18, 40, 0.48);
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.94);
+      transition:
+        top 1.25s var(--ease-editorial),
+        opacity 0.9s var(--ease-editorial),
+        transform 1.25s var(--ease-editorial);
+    }
+
+    /* Top overlapping word: "DISTINCT" */
+    .stage.is-revealed .title-top {
+      top: 0%;
+      opacity: 1;
+      transform: translate(-50%, -58%) scale(1);
+    }
+
+    /* Bottom overlapping phrase: "BEYOND THE DEEP" */
+    .stage.is-revealed .title-bottom {
+      top: 100%;
+      opacity: 1;
+      transform: translate(-50%, -42%) scale(1);
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 18px 20px;
+        font-size: 11px;
+        grid-template-columns: auto 1fr;
+      }
+
+      .topbar-nav {
+        grid-column: 1;
+        justify-content: flex-start;
+        gap: 14px;
+      }
+
+      .topbar-meta {
+        grid-column: 2;
+      }
+
+      .hero-composition {
+        width: clamp(210px, 58vw, 300px);
+      }
+
+      .title-line {
+        font-size: clamp(2.1rem, 9.5vw, 3.4rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topbar,
+      .image-frame,
+      .slide,
+      .title-line {
+        transition: none !important;
+      }
+      .topbar {
+        opacity: 1;
+        transform: none;
+      }
+      .image-frame {
+        opacity: 1;
+        transform: none;
+      }
+      .title-top {
+        top: 0%;
+        opacity: 1;
+        transform: translate(-50%, -58%) scale(1);
+      }
+      .title-bottom {
+        top: 100%;
+        opacity: 1;
+        transform: translate(-50%, -42%) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Header">
+    <nav class="topbar-nav" aria-label="Sections">
+      <span>Work</span>
+      <span>Approach</span>
+      <span>About</span>
+      <span>Contact</span>
+    </nav>
+    <div class="topbar-meta">
+      <span>11:56</span>
+      <span class="city">Paris</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="hero-composition">
+      <h1 class="title-line title-top">DISTINCT</h1>
+
+      <div class="image-frame" aria-live="polite">
+        <img class="slide is-active" src="assets/girl.jpg" alt="Girl portrait" />
+        <img class="slide" src="assets/astronaut.png" alt="Astronaut upper body in space" />
+        <img class="slide" src="assets/christmas-ball-real.jpg" alt="Glass Christmas ball ornament" />
+        <img class="slide" src="assets/green-flag.png" alt="Green flag against blue sky" />
+        <img class="slide" src="assets/blue-face.jpg" alt="Dark blue face" />
+      </div>
+
+      <p class="title-line title-bottom">BEYOND THE DEEP</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const stage = document.getElementById("stage");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let currentIndex = 0;
+
+      function startSequence() {
+        // Step 1: Girl image enters into the centre
+        requestAnimationFrame(() => {
+          stage.classList.add("is-entered");
+        });
+
+        // Step 2: After showing the girl image for 2 seconds, reveal topbar and overlapping text
+        setTimeout(() => {
+          document.body.classList.add("is-revealed");
+          stage.classList.add("is-revealed");
+        }, prefersReducedMotion ? 0 : 2000);
+
+        // Step 3: Alternate through the 5 images continuously
+        if (!prefersReducedMotion && slides.length > 1) {
+          setTimeout(() => {
+            setInterval(() => {
+              slides[currentIndex].classList.remove("is-active");
+              currentIndex = (currentIndex + 1) % slides.length;
+              slides[currentIndex].classList.add("is-active");
+            }, 2500);
+          }, 3400);
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", startSequence);
+    })();
+  </script>
+</body>
+</html>

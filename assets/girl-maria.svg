@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="skin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7d3ba"/>
+      <stop offset="100%" stop-color="#e5b394"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="48%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="dressShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9d174d" stop-opacity="0.28"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#9d174d" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#831843" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean white studio background -->
+  <rect width="600" height="800" fill="#ffffff"/>
+
+  <!-- Neck and shoulders (no face/head shown, cropped from neck down) -->
+  <path d="M258 0 L342 0 L346 86 C378 96 426 118 456 156 L488 330 L438 345 L410 218 L190 218 L162 345 L112 330 L144 156 C174 118 222 96 254 86 Z" fill="url(#skin)"/>
+
+  <!-- Subtle collarbone shading -->
+  <path d="M225 112 Q265 128 292 118 M375 112 Q335 128 308 118" stroke="#d49a79" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Arms resting down to hip -->
+  <path d="M138 220 L114 480 L164 495 L186 250 Z" fill="url(#skin)"/>
+  <path d="M462 220 L486 480 L436 495 L414 250 Z" fill="url(#skin)"/>
+
+  <!-- Pink dress from upper chest/neck-line to hip -->
+  <path d="M196 144 C228 166 372 166 404 144 L436 226 L412 372 L456 760 L144 760 L188 372 L164 226 Z" fill="url(#dress)"/>
+  <path d="M196 144 C228 166 372 166 404 144 L436 226 L412 372 L456 760 L144 760 L188 372 L164 226 Z" fill="url(#dressShade)"/>
+
+  <!-- Dress straps -->
+  <path d="M196 144 L212 96 L236 96 L220 154 Z" fill="#ec4899"/>
+  <path d="M404 144 L388 96 L364 96 L380 154 Z" fill="#ec4899"/>
+
+  <!-- Natural fabric folds at waist & hip -->
+  <path d="M206 372 Q300 392 394 372" stroke="#9d174d" stroke-width="3" fill="none" opacity="0.35"/>
+  <path d="M225 430 L195 745 M280 440 L268 745 M340 440 L358 745 M382 430 L416 745" stroke="#831843" stroke-width="2.5" fill="none" opacity="0.18"/>
+
+  <!-- "maria" printed cleanly on the pink dress -->
+  <text x="300" y="318" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="44" letter-spacing="2" fill="#ffffff" opacity="0.95">maria</text>
+</svg>

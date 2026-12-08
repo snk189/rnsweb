@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="homeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f2ea"/>
+      <stop offset="55%" stop-color="#ece3d5"/>
+      <stop offset="100%" stop-color="#ddd0be"/>
+    </linearGradient>
+    <radialGradient id="glassBall" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#e2f1f8" stop-opacity="0.22"/>
+      <stop offset="85%" stop-color="#94a3b8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.45"/>
+    </radialGradient>
+    <linearGradient id="goldCap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="45%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <clipPath id="baubleClip">
+      <circle cx="300" cy="435" r="172"/>
+    </clipPath>
+  </defs>
+
+  <!-- Light cozy home background -->
+  <rect width="600" height="800" fill="url(#homeBg)"/>
+  <!-- Soft warm home window & bokeh lights -->
+  <rect x="40" y="40" width="210" height="320" rx="12" fill="#ffffff" opacity="0.45"/>
+  <circle cx="480" cy="210" r="52" fill="#fef3c7" opacity="0.65"/>
+  <circle cx="120" cy="610" r="44" fill="#fde68a" opacity="0.45"/>
+  <circle cx="495" cy="560" r="36" fill="#ffffff" opacity="0.5"/>
+  <!-- Soft wooden table surface -->
+  <rect x="0" y="655" width="600" height="145" fill="#d6c5b3" opacity="0.7"/>
+
+  <!-- Hanging ribbon -->
+  <rect x="296" y="0" width="8" height="232" fill="#b91c1c" opacity="0.85"/>
+
+  <!-- Gold ornament cap -->
+  <rect x="272" y="236" width="56" height="32" rx="6" fill="url(#goldCap)"/>
+  <circle cx="300" cy="226" r="12" fill="none" stroke="#d97706" stroke-width="5"/>
+
+  <!-- Inside the glass ball: miniature Christmas tree + snow -->
+  <g clip-path="url(#baubleClip)">
+    <circle cx="300" cy="435" r="172" fill="#f8fafc" opacity="0.55"/>
+    <!-- Snow mound at bottom of globe -->
+    <ellipse cx="300" cy="595" rx="170" ry="52" fill="#ffffff"/>
+    <!-- Tree trunk -->
+    <rect x="286" y="518" width="28" height="46" fill="#78350f"/>
+    <!-- Christmas tree layers -->
+    <polygon points="300,315 215,435 385,435" fill="#15803d"/>
+    <polygon points="300,368 195,488 405,488" fill="#166534"/>
+    <polygon points="300,418 176,536 424,536" fill="#14532d"/>
+    <!-- Tree star -->
+    <polygon points="300,292 306,307 322,307 309,316 314,331 300,322 286,331 291,316 278,307 294,307" fill="#facc15"/>
+    <!-- Tiny ornaments on tree -->
+    <circle cx="275" cy="410" r="7" fill="#ef4444"/>
+    <circle cx="322" cy="402" r="7" fill="#facc15"/>
+    <circle cx="250" cy="465" r="8" fill="#facc15"/>
+    <circle cx="305" cy="458" r="7" fill="#ef4444"/>
+    <circle cx="352" cy="470" r="8" fill="#38bdf8"/>
+    <circle cx="235" cy="515" r="8" fill="#ef4444"/>
+    <circle cx="292" cy="508" r="8" fill="#facc15"/>
+    <circle cx="348" cy="514" r="8" fill="#ef4444"/>
+    <!-- Falling snow specks -->
+    <circle cx="215" cy="360" r="3" fill="#ffffff"/>
+    <circle cx="385" cy="370" r="3.5" fill="#ffffff"/>
+    <circle cx="230" cy="495" r="2.5" fill="#ffffff"/>
+    <circle cx="372" cy="445" r="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Glass sphere outer rim & specular highlights -->
+  <circle cx="300" cy="435" r="172" fill="url(#glassBall)" stroke="#cbd5e1" stroke-width="3"/>
+  <path d="M182 355 C208 295 268 278 312 282" stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.72"/>
+  <path d="M168 388 C162 415 162 440 170 468" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.45"/>
+</svg>

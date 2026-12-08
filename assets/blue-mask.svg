@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <radialGradient id="maskBase" cx="46%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="45%" stop-color="#0f2359"/>
+      <stop offset="82%" stop-color="#061233"/>
+      <stop offset="100%" stop-color="#020817"/>
+    </radialGradient>
+    <linearGradient id="maskRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#1d4ed8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="cheek" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#020817" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- No background (transparent/matches deep dark blue stage) -->
+  <rect width="600" height="800" fill="none"/>
+
+  <!-- Outer sculpted mask silhouette -->
+  <path d="M300 95 C418 95 486 185 486 325 C486 455 446 588 378 656 C348 686 324 700 300 700 C276 700 252 686 222 656 C154 588 114 455 114 325 C114 185 182 95 300 95 Z"
+        fill="url(#maskBase)" stroke="url(#maskRim)" stroke-width="2.5"/>
+
+  <!-- Forehead & brow sculptural plates -->
+  <path d="M168 230 C222 195 270 198 300 218 C330 198 378 195 432 230" fill="none" stroke="#3b82f6" stroke-width="1.8" opacity="0.45"/>
+  <path d="M148 282 C205 256 262 262 300 286 C338 262 395 256 452 282" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.5"/>
+  <path d="M300 112 L300 286" stroke="#1e40af" stroke-width="2" opacity="0.5"/>
+
+  <!-- Sculpted cheekbones -->
+  <path d="M138 365 C175 405 225 430 265 442 C215 470 165 455 138 365 Z" fill="url(#cheek)"/>
+  <path d="M462 365 C425 405 375 430 335 442 C385 470 435 455 462 365 Z" fill="url(#cheek)"/>
+
+  <!-- Detailed eye sockets / cutouts -->
+  <path d="M174 326 C202 304 246 308 268 334 C244 352 198 350 174 326 Z" fill="#01040d" stroke="#3b82f6" stroke-width="1.8" opacity="0.9"/>
+  <path d="M426 326 C398 304 354 308 332 334 C356 352 402 350 426 326 Z" fill="#01040d" stroke="#3b82f6" stroke-width="1.8" opacity="0.9"/>
+
+  <!-- Sculpted nose bridge & tip -->
+  <path d="M286 286 L274 445 L300 462 L326 445 L314 286 Z" fill="#172e6e" opacity="0.72"/>
+  <path d="M300 286 L300 458" stroke="#60a5fa" stroke-width="1.5" opacity="0.45"/>
+  <path d="M276 446 Q300 468 324 446" fill="none" stroke="#3b82f6" stroke-width="1.6" opacity="0.5"/>
+
+  <!-- Ornate engraved contour lines across cheeks & jaw -->
+  <path d="M162 435 C208 475 245 535 268 625" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.4"/>
+  <path d="M438 435 C392 475 355 535 332 625" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.4"/>
+  <path d="M188 492 C228 525 256 570 276 645" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.3"/>
+  <path d="M412 492 C372 525 344 570 324 645" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.3"/>
+
+  <!-- Sculpted lips / mouth ridge -->
+  <path d="M242 536 Q300 518 358 536 Q300 546 242 536 Z" fill="#0c1e4d" stroke="#3b82f6" stroke-width="1.3" opacity="0.7"/>
+  <path d="M250 542 Q300 564 350 542" fill="none" stroke="#1d4ed8" stroke-width="1.8" opacity="0.65"/>
+
+  <!-- Chin contour -->
+  <path d="M262 630 Q300 662 338 630" fill="none" stroke="#60a5fa" stroke-width="1.6" opacity="0.4"/>
+</svg>
