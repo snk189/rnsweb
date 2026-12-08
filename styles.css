@@ -21,7 +21,7 @@
 
 :root {
   --navy: #0b172f;
-  --pink: #df76a0;
+  --pink: #ff90b9;
   --white: #fff;
   --peel-duration: 300ms;
   color-scheme: dark;
@@ -149,14 +149,15 @@ p {
 .display-copy {
   inset-inline: 0;
   font-family: Geist, Inter, Arial, sans-serif;
-  font-size: clamp(2.8rem, 8.5vw, 8.05rem);
+  font-size: clamp(3rem, 9.3vw, 8.8rem);
   font-weight: 660;
   line-height: 0.86;
   letter-spacing: -0.022em;
   text-align: center;
   text-shadow:
-    0 -1px 0 rgb(234 243 255 / 74%),
-    0 0 0.095em rgb(185 211 255 / 30%),
+    0 -1px 0 rgb(240 247 255 / 90%),
+    0 0 0.045em rgb(218 233 255 / 62%),
+    0 0 0.145em rgb(158 194 255 / 46%),
     0 2px 0.035em rgb(2 10 25 / 36%);
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
@@ -212,7 +213,7 @@ p {
   }
 
   .display-copy {
-    font-size: clamp(2rem, 10.1vw, 3.6rem);
+    font-size: clamp(2.15rem, 10.9vw, 3.9rem);
   }
 
   .composition.is-opening .gallery {
