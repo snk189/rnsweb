@@ -6,9 +6,9 @@
 }
 
 @font-face {
-  font-family: Geist;
-  src: url("assets/geist-680.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: Roboto;
+  src: url("assets/roboto.woff2") format("woff2");
+  font-weight: 660;
   font-display: swap;
 }
 
@@ -42,6 +42,7 @@ p {
 
 .composition {
   --picture-size: min(clamp(9.6rem, 18.5vw, 19.7rem), 36.5svh);
+  --opening-size: min(clamp(18.75rem, 38vw, 30rem), 64svh, 82vw);
   --side-gap: clamp(0.3rem, 0.64vw, 0.62rem);
   --title-overlap: clamp(0.2rem, 0.42vw, 0.4rem);
   --settle-duration: 1150ms;
@@ -54,17 +55,17 @@ p {
 }
 
 .gallery {
+  --gallery-size: var(--picture-size);
   z-index: 1;
-  width: var(--picture-size);
-  height: var(--picture-size);
+  width: var(--gallery-size);
+  height: var(--gallery-size);
   transition:
     width var(--settle-duration) cubic-bezier(0.22, 1, 0.36, 1),
     height var(--settle-duration) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .composition.is-opening .gallery {
-  width: min(clamp(18.75rem, 38vw, 30rem), 82vw);
-  height: min(clamp(23.75rem, 64svh, 38.75rem), 82svh);
+  --gallery-size: var(--opening-size);
 }
 
 .gallery__stack {
@@ -148,17 +149,15 @@ p {
 
 .display-copy {
   inset-inline: 0;
-  font-family: Geist, Inter, Arial, sans-serif;
+  font-family: Roboto, Inter, Arial, sans-serif;
   font-size: clamp(3rem, 9.3vw, 8.8rem);
   font-weight: 660;
   line-height: 0.86;
   letter-spacing: -0.022em;
   text-align: center;
   text-shadow:
-    0 -1px 0 rgb(240 247 255 / 90%),
-    0 0 0.045em rgb(218 233 255 / 62%),
-    0 0 0.145em rgb(158 194 255 / 46%),
-    0 2px 0.035em rgb(2 10 25 / 36%);
+    0 -1px 0 rgb(231 241 255 / 55%),
+    0 0 0.055em rgb(181 207 249 / 24%);
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
   white-space: nowrap;
@@ -210,15 +209,11 @@ p {
 @media (max-width: 620px) {
   .composition {
     --picture-size: min(47vw, 17.25rem, 34.5svh);
+    --opening-size: min(clamp(15rem, 68vw, 21.25rem), 56svh, 82vw);
   }
 
   .display-copy {
     font-size: clamp(2.15rem, 10.9vw, 3.9rem);
-  }
-
-  .composition.is-opening .gallery {
-    width: min(clamp(15rem, 68vw, 21.25rem), 82vw);
-    height: min(clamp(20rem, 56svh, 28.125rem), 82svh);
   }
 
   .topbar {
